@@ -19,7 +19,7 @@ public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; //oi
+    private Long id;
 
     @Column(nullable = false, length = 100)
     private String nome;
