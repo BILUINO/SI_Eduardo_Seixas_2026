@@ -2,8 +2,8 @@ package com.praticapro.sieduardoseixas2026.notaentrada;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.praticapro.sieduardoseixas2026.condicaopagamento.CondicaoPagamento;
+import com.praticapro.sieduardoseixas2026.formapagamento.FormaPagamento;
 import com.praticapro.sieduardoseixas2026.fornecedor.Fornecedor;
-import com.praticapro.sieduardoseixas2026.modalidadenfe.ModalidadeNfe;
 import com.praticapro.sieduardoseixas2026.transportadora.Transportadora;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -16,28 +16,21 @@ import java.util.List;
 
 @Data
 @Entity
-@Table(name = "tb_nota_entrada", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_nota_entrada_num_serie_forn",
-                columnNames = {"numero", "serie", "fornecedor_id"})
-})
+@Table(name = "tb_nota_entrada")
 public class NotaEntrada {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
-    @Column(name = "numero", nullable = false, length = 20)
+    @Column(name = "numero", nullable = false, length = 9)
     private String numero;
 
-    @Column(name = "serie", nullable = false, length = 10)
+    @Column(name = "serie", nullable = false, length = 3)
     private String serie;
 
     @Column(name = "chave_acesso", length = 44)
     private String chaveAcesso;
-
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "modalidade_nfe_id")
-    private ModalidadeNfe modalidadeNfe;
 
     @Column(name = "data_emissao", nullable = false)
     private LocalDate dataEmissao;
@@ -104,6 +97,13 @@ public class NotaEntrada {
 
     @Column(name = "usuario_alteracao", length = 100)
     private String usuarioAlteracao;
+
+    @Column(name = "modelo", length = 2)
+    private String modelo = "55";
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "forma_pagamento_id")
+    private FormaPagamento formaPagamento;
 
     @OneToMany(mappedBy = "notaEntrada", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @JsonManagedReference("nota-entrada-item")

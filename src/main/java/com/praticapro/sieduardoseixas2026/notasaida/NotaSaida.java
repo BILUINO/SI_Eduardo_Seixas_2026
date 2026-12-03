@@ -3,7 +3,6 @@ package com.praticapro.sieduardoseixas2026.notasaida;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.praticapro.sieduardoseixas2026.cliente.Cliente;
 import com.praticapro.sieduardoseixas2026.condicaopagamento.CondicaoPagamento;
-import com.praticapro.sieduardoseixas2026.modalidadenfe.ModalidadeNfe;
 import com.praticapro.sieduardoseixas2026.transportadora.Transportadora;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -24,7 +23,7 @@ public class NotaSaida {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(name = "numero", nullable = false, length = 20)
     private String numero;
@@ -34,10 +33,6 @@ public class NotaSaida {
 
     @Column(name = "chave_acesso", length = 44)
     private String chaveAcesso;
-
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "modalidade_nfe_id")
-    private ModalidadeNfe modalidadeNfe;
 
     @Column(name = "data_emissao", nullable = false)
     private LocalDate dataEmissao;

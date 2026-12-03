@@ -33,7 +33,7 @@ public class NotaEntradaService {
         return notaEntradaRepository.findByStatus(status);
     }
 
-    public List<NotaEntrada> listarPorFornecedor(Long fornecedorId) {
+    public List<NotaEntrada> listarPorFornecedor(Integer fornecedorId) {
         return notaEntradaRepository.findByFornecedorId(fornecedorId);
     }
 
@@ -41,17 +41,17 @@ public class NotaEntradaService {
         return notaEntradaRepository.findByDataEntradaBetween(inicio, fim);
     }
 
-    public Optional<NotaEntrada> buscarPorId(Long id) {
+    public Optional<NotaEntrada> buscarPorId(Integer id) {
         return notaEntradaRepository.findById(id);
     }
 
     @Transactional
     public NotaEntrada salvar(NotaEntrada nota) {
         validar(nota);
-        if (nota.getFornecedor() != null && nota.getFornecedor().getId() != null
-                && notaEntradaRepository.existsByNumeroAndSerieAndFornecedorId(
-                nota.getNumero(), nota.getSerie(), nota.getFornecedor().getId())) {
-            throw new RuntimeException("Já existe nota com mesmo número, série e fornecedor");
+        nota.setNumero(normalizarNumero(nota.getNumero()));
+        if (notaEntradaRepository.existsByNumeroAndFornecedorIdAndStatusNot(
+                nota.getNumero(), nota.getFornecedor().getId(), "CANCELADA")) {
+            throw new RuntimeException("Este fornecedor já possui uma nota com o número " + nota.getNumero());
         }
         vincularItens(nota);
         nota.setStatus("PENDENTE");
@@ -59,17 +59,21 @@ public class NotaEntradaService {
     }
 
     @Transactional
-    public NotaEntrada atualizar(Long id, NotaEntrada atualizada) {
+    public NotaEntrada atualizar(Integer id, NotaEntrada atualizada) {
         return notaEntradaRepository.findById(id).map(n -> {
             if (!"PENDENTE".equals(n.getStatus())) {
                 throw new RuntimeException("Só é possível editar nota com status PENDENTE");
             }
             validar(atualizada);
+            atualizada.setNumero(normalizarNumero(atualizada.getNumero()));
+            if (notaEntradaRepository.existsByNumeroAndFornecedorIdAndStatusNotAndIdNot(
+                    atualizada.getNumero(), atualizada.getFornecedor().getId(), "CANCELADA", id)) {
+                throw new RuntimeException("Este fornecedor já possui uma nota com o número " + atualizada.getNumero());
+            }
 
             n.setNumero(atualizada.getNumero());
             n.setSerie(atualizada.getSerie());
             n.setChaveAcesso(atualizada.getChaveAcesso());
-            n.setModalidadeNfe(atualizada.getModalidadeNfe());
             n.setDataEmissao(atualizada.getDataEmissao());
             n.setDataEntrada(atualizada.getDataEntrada());
             n.setFornecedor(atualizada.getFornecedor());
@@ -83,6 +87,8 @@ public class NotaEntradaService {
             n.setValorIpi(atualizada.getValorIpi());
             n.setObservacao(atualizada.getObservacao());
             n.setUsuarioAlteracao(atualizada.getUsuarioAlteracao());
+            n.setModelo(atualizada.getModelo());
+            n.setFormaPagamento(atualizada.getFormaPagamento());
 
             n.getItens().clear();
             if (atualizada.getItens() != null) {
@@ -97,7 +103,7 @@ public class NotaEntradaService {
     }
 
     @Transactional
-    public NotaEntrada confirmar(Long id) {
+    public NotaEntrada confirmar(Integer id) {
         NotaEntrada nota = notaEntradaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Nota de entrada não encontrada: " + id));
 
@@ -109,13 +115,12 @@ public class NotaEntradaService {
         }
 
         for (ItemNotaEntrada item : nota.getItens()) {
-            Produto produto = produtoRepository.findById(item.getProduto().getId())
-                    .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + item.getProduto().getId()));
+            Produto produto = produtoRepository.findById(item.getProduto().getCodigo())
+                    .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + item.getProduto().getCodigo()));
 
             BigDecimal estoqueAtual = produto.getQuantidade() == null ? BigDecimal.ZERO : produto.getQuantidade();
             produto.setQuantidade(estoqueAtual.add(item.getQuantidade()));
 
-            produto.setValorCompra(item.getValorUnitario());
             produto.setValorUltimaCompra(item.getValorUnitario());
             produto.setDataUltimaCompra(LocalDate.now());
 
@@ -133,7 +138,7 @@ public class NotaEntradaService {
     }
 
     @Transactional
-    public NotaEntrada cancelar(Long id) {
+    public NotaEntrada cancelar(Integer id) {
         NotaEntrada nota = notaEntradaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Nota de entrada não encontrada: " + id));
 
@@ -143,8 +148,8 @@ public class NotaEntradaService {
 
         if ("CONFIRMADA".equals(nota.getStatus())) {
             for (ItemNotaEntrada item : nota.getItens()) {
-                Produto produto = produtoRepository.findById(item.getProduto().getId())
-                        .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + item.getProduto().getId()));
+                Produto produto = produtoRepository.findById(item.getProduto().getCodigo())
+                        .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + item.getProduto().getCodigo()));
 
                 BigDecimal estoqueAtual = produto.getQuantidade() == null ? BigDecimal.ZERO : produto.getQuantidade();
                 BigDecimal novoEstoque = estoqueAtual.subtract(item.getQuantidade());
@@ -165,7 +170,7 @@ public class NotaEntradaService {
     }
 
     @Transactional
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         NotaEntrada nota = notaEntradaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Nota de entrada não encontrada: " + id));
 
@@ -180,6 +185,9 @@ public class NotaEntradaService {
         if (n.getNumero() == null || n.getNumero().trim().isEmpty()) {
             throw new RuntimeException("Número da nota é obrigatório");
         }
+        if (!n.getNumero().matches("\\d{1,9}")) {
+            throw new RuntimeException("Número da nota deve ter apenas dígitos (máximo 9)");
+        }
         if (n.getSerie() == null || n.getSerie().trim().isEmpty()) {
             throw new RuntimeException("Série da nota é obrigatória");
         }
@@ -192,6 +200,9 @@ public class NotaEntradaService {
         if (n.getDataEntrada().isBefore(n.getDataEmissao())) {
             throw new RuntimeException("Data de entrada não pode ser anterior à data de emissão");
         }
+        if (n.getDataEntrada().isAfter(LocalDate.now())) {
+            throw new RuntimeException("Data de entrada não pode ser posterior a hoje");
+        }
         if (n.getFornecedor() == null || n.getFornecedor().getId() == null) {
             throw new RuntimeException("Fornecedor é obrigatório");
         }
@@ -199,7 +210,7 @@ public class NotaEntradaService {
             throw new RuntimeException("A nota deve ter ao menos um item");
         }
         for (ItemNotaEntrada item : n.getItens()) {
-            if (item.getProduto() == null || item.getProduto().getId() == null) {
+            if (item.getProduto() == null || item.getProduto().getCodigo() == null) {
                 throw new RuntimeException("Produto é obrigatório em todos os itens");
             }
             if (item.getQuantidade() == null || item.getQuantidade().compareTo(BigDecimal.ZERO) <= 0) {
@@ -209,6 +220,12 @@ public class NotaEntradaService {
                 throw new RuntimeException("Valor unitário deve ser maior que zero");
             }
         }
+    }
+
+    // remove zeros à esquerda ("0001" e "1" são a mesma nota)
+    private String normalizarNumero(String numero) {
+        String limpo = numero == null ? "" : numero.trim().replaceFirst("^0+(?=\\d)", "");
+        return limpo;
     }
 
     private void vincularItens(NotaEntrada n) {

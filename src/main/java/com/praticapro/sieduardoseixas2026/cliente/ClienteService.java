@@ -20,7 +20,7 @@ public class ClienteService {
         return clienteRepository.findByAtivoTrue();
     }
 
-    public Optional<Cliente> buscarPorId(Long id) {
+    public Optional<Cliente> buscarPorId(Integer id) {
         return clienteRepository.findById(id);
     }
 
@@ -29,7 +29,7 @@ public class ClienteService {
     }
 
     public List<Cliente> buscarPorNome(String nome) {
-        return clienteRepository.findByNomeContainingIgnoreCase(nome);
+        return clienteRepository.findByClienteContainingIgnoreCase(nome);
     }
 
     public List<Cliente> listarPorTipo(Integer tipo) {
@@ -41,16 +41,13 @@ public class ClienteService {
         return clienteRepository.save(cliente);
     }
 
-    public Cliente atualizar(Long id, Cliente dados) {
+    public Cliente atualizar(Integer id, Cliente dados) {
         return clienteRepository.findById(id).map(cliente -> {
-            cliente.setNome(dados.getNome());
-            cliente.setApelido(dados.getApelido());
+            cliente.setCliente(dados.getCliente());
             cliente.setTipo(dados.getTipo());
             cliente.setCpfCnpj(dados.getCpfCnpj());
             cliente.setRgInscricaoEstadual(dados.getRgInscricaoEstadual());
-            cliente.setSexo(dados.getSexo());
             cliente.setDataNascimento(dados.getDataNascimento());
-            cliente.setEstadoCivil(dados.getEstadoCivil());
             cliente.setEmail(dados.getEmail());
             cliente.setTelefone(dados.getTelefone());
             cliente.setEndereco(dados.getEndereco());
@@ -59,7 +56,6 @@ public class ClienteService {
             cliente.setBairro(dados.getBairro());
             cliente.setCep(dados.getCep());
             cliente.setCidade(dados.getCidade());
-            cliente.setNacionalidade(dados.getNacionalidade());
             cliente.setLimiteCredito(dados.getLimiteCredito());
             cliente.setObservacao(dados.getObservacao());
             cliente.setAtivo(dados.getAtivo());
@@ -68,7 +64,7 @@ public class ClienteService {
         }).orElseThrow(() -> new RuntimeException("Cliente não encontrado com id: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         clienteRepository.deleteById(id);
     }
 

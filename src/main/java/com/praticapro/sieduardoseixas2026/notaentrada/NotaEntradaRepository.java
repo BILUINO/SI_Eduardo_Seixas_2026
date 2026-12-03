@@ -8,15 +8,20 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface NotaEntradaRepository extends JpaRepository<NotaEntrada, Long> {
+public interface NotaEntradaRepository extends JpaRepository<NotaEntrada, Integer> {
 
-    List<NotaEntrada> findByFornecedorId(Long fornecedorId);
+    List<NotaEntrada> findByFornecedorId(Integer fornecedorId);
 
     List<NotaEntrada> findByStatus(String status);
 
     List<NotaEntrada> findByDataEntradaBetween(LocalDate inicio, LocalDate fim);
 
-    Optional<NotaEntrada> findByNumeroAndSerieAndFornecedorId(String numero, String serie, Long fornecedorId);
+    Optional<NotaEntrada> findByNumeroAndSerieAndFornecedorId(String numero, String serie, Integer fornecedorId);
 
-    boolean existsByNumeroAndSerieAndFornecedorId(String numero, String serie, Long fornecedorId);
+    boolean existsByNumeroAndSerieAndFornecedorId(String numero, String serie, Integer fornecedorId);
+
+    // Número da nota não pode repetir para o mesmo fornecedor (outros fornecedores podem repetir)
+    boolean existsByNumeroAndFornecedorIdAndStatusNot(String numero, Integer fornecedorId, String status);
+
+    boolean existsByNumeroAndFornecedorIdAndStatusNotAndIdNot(String numero, Integer fornecedorId, String status, Integer id);
 }

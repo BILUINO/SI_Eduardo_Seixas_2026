@@ -25,7 +25,7 @@ public class UnidadeMedidaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UnidadeMedida> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<UnidadeMedida> buscarPorId(@PathVariable Integer id) {
         return unidadeMedidaService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -37,7 +37,7 @@ public class UnidadeMedidaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UnidadeMedida> atualizar(@PathVariable Long id, @RequestBody UnidadeMedida unidadeMedida) {
+    public ResponseEntity<UnidadeMedida> atualizar(@PathVariable Integer id, @RequestBody UnidadeMedida unidadeMedida) {
         try {
             return ResponseEntity.ok(unidadeMedidaService.atualizar(id, unidadeMedida));
         } catch (RuntimeException e) {
@@ -46,7 +46,7 @@ public class UnidadeMedidaController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         unidadeMedidaService.deletar(id);
         return ResponseEntity.noContent().build();
     }

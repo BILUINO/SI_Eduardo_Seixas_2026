@@ -14,7 +14,7 @@ public class ItemNotaSaida {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "nota_saida_id", nullable = false)
@@ -22,7 +22,7 @@ public class ItemNotaSaida {
     private NotaSaida notaSaida;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "produto_id", nullable = false)
+    @JoinColumn(name = "produto_codigo", nullable = false)
     private Produto produto;
 
     @Column(name = "quantidade", nullable = false, precision = 15, scale = 3)

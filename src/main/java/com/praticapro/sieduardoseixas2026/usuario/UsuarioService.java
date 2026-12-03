@@ -24,7 +24,7 @@ public class UsuarioService {
         return usuarioRepository.findByAtivoTrue();
     }
 
-    public Optional<Usuario> buscarPorId(Long id) {
+    public Optional<Usuario> buscarPorId(Integer id) {
         return usuarioRepository.findById(id);
     }
 
@@ -45,7 +45,7 @@ public class UsuarioService {
         return usuarioRepository.save(u);
     }
 
-    public Usuario atualizar(Long id, Usuario atualizado) {
+    public Usuario atualizar(Integer id, Usuario atualizado) {
         return usuarioRepository.findById(id).map(u -> {
             if (atualizado.getLogin() != null && !atualizado.getLogin().equals(u.getLogin())
                     && usuarioRepository.existsByLogin(atualizado.getLogin())) {
@@ -61,7 +61,7 @@ public class UsuarioService {
         }).orElseThrow(() -> new RuntimeException("Usuário não encontrado: " + id));
     }
 
-    public Usuario alterarSenha(Long id, String senhaNova) {
+    public Usuario alterarSenha(Integer id, String senhaNova) {
         if (senhaNova == null || senhaNova.length() < 6) {
             throw new RuntimeException("Senha deve ter no mínimo 6 caracteres");
         }
@@ -71,14 +71,14 @@ public class UsuarioService {
         }).orElseThrow(() -> new RuntimeException("Usuário não encontrado: " + id));
     }
 
-    public Usuario inativar(Long id) {
+    public Usuario inativar(Integer id) {
         return usuarioRepository.findById(id).map(u -> {
             u.setAtivo(false);
             return usuarioRepository.save(u);
         }).orElseThrow(() -> new RuntimeException("Usuário não encontrado: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         if (!usuarioRepository.existsById(id)) {
             throw new RuntimeException("Usuário não encontrado: " + id);
         }

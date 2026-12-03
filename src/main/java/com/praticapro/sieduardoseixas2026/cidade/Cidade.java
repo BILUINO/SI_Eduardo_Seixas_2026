@@ -3,6 +3,7 @@ package com.praticapro.sieduardoseixas2026.cidade;
 import com.praticapro.sieduardoseixas2026.estado.Estado;
 import jakarta.persistence.*;
 import lombok.Data;
+
 import java.time.LocalDateTime;
 
 @Data
@@ -12,35 +13,32 @@ public class Cidade {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
-    @Column(nullable = false, length = 100)
+    @Column(name = "nome", nullable = false, length = 70)
     private String nome;
 
-    @Column(name = "codigo_ibge", length = 10)
-    private String codigoIbge;
-
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "estado_id", nullable = false)
     private Estado estado;
 
-    @Column(nullable = false)
+    @Column(name = "ativo", nullable = false)
     private Boolean ativo = true;
 
-    @Column(name = "data_cadastro", updatable = false)
+    @Column(name = "data_cadastro", nullable = false, updatable = false)
     private LocalDateTime dataCadastro;
 
-    @Column(name = "ultima_modificacao")
-    private LocalDateTime ultimaModificacao;
+    @Column(name = "data_alteracao")
+    private LocalDateTime dataAlteracao;
 
     @PrePersist
     public void prePersist() {
         this.dataCadastro = LocalDateTime.now();
-        this.ultimaModificacao = LocalDateTime.now();
+        if (this.ativo == null) this.ativo = true;
     }
 
     @PreUpdate
     public void preUpdate() {
-        this.ultimaModificacao = LocalDateTime.now();
+        this.dataAlteracao = LocalDateTime.now();
     }
 }

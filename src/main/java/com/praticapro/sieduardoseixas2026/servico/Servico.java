@@ -17,16 +17,13 @@ public class Servico {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(name = "codigo", length = 50)
     private String codigo;
 
     @Column(name = "servico", nullable = false, length = 255)
     private String servico;
-
-    @Column(name = "descricao", length = 500)
-    private String descricao;
 
     @Column(name = "preco", nullable = false, precision = 15, scale = 2)
     private BigDecimal preco;
@@ -65,6 +62,12 @@ public class Servico {
 
     @Column(name = "usuario_alteracao", length = 100)
     private String usuarioAlteracao;
+
+    @Column(name = "percentual_desconto", precision = 5, scale = 2)
+    private BigDecimal percentualDesconto = BigDecimal.ZERO;
+
+    @Column(name = "imagem_url", length = 255)
+    private String imagemUrl;
 
     @PrePersist
     public void prePersist() {

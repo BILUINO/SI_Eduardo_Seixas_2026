@@ -36,11 +36,11 @@ public class ContaReceberService {
         return contaReceberRepository.findByStatusAndDataVencimentoBefore("ABERTA", LocalDate.now());
     }
 
-    public List<ContaReceber> listarPorCliente(Long clienteId) {
+    public List<ContaReceber> listarPorCliente(Integer clienteId) {
         return contaReceberRepository.findByClienteId(clienteId);
     }
 
-    public List<ContaReceber> listarPorNotaSaida(Long notaSaidaId) {
+    public List<ContaReceber> listarPorNotaSaida(Integer notaSaidaId) {
         return contaReceberRepository.findByNotaSaidaId(notaSaidaId);
     }
 
@@ -48,7 +48,7 @@ public class ContaReceberService {
         return contaReceberRepository.findByDataVencimentoBetween(inicio, fim);
     }
 
-    public Optional<ContaReceber> buscarPorId(Long id) {
+    public Optional<ContaReceber> buscarPorId(Integer id) {
         return contaReceberRepository.findById(id);
     }
 
@@ -60,7 +60,7 @@ public class ContaReceberService {
     }
 
     @Transactional
-    public ContaReceber atualizar(Long id, ContaReceber atualizada) {
+    public ContaReceber atualizar(Integer id, ContaReceber atualizada) {
         return contaReceberRepository.findById(id).map(c -> {
             if ("RECEBIDA".equals(c.getStatus())) {
                 throw new RuntimeException("Não é possível editar uma conta já recebida");
@@ -86,7 +86,7 @@ public class ContaReceberService {
     }
 
     @Transactional
-    public ContaReceber receber(Long id, BigDecimal valorRecebido, LocalDate dataRecebimento,
+    public ContaReceber receber(Integer id, BigDecimal valorRecebido, LocalDate dataRecebimento,
                                 BigDecimal juros, BigDecimal multa, BigDecimal desconto) {
         ContaReceber conta = contaReceberRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Conta a receber não encontrada: " + id));
@@ -127,7 +127,7 @@ public class ContaReceberService {
     }
 
     @Transactional
-    public ContaReceber estornar(Long id) {
+    public ContaReceber estornar(Integer id) {
         ContaReceber conta = contaReceberRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Conta a receber não encontrada: " + id));
         if (!"RECEBIDA".equals(conta.getStatus()) && !"PARCIAL".equals(conta.getStatus())) {
@@ -140,7 +140,7 @@ public class ContaReceberService {
     }
 
     @Transactional
-    public ContaReceber cancelar(Long id) {
+    public ContaReceber cancelar(Integer id) {
         ContaReceber conta = contaReceberRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Conta a receber não encontrada: " + id));
         if ("RECEBIDA".equals(conta.getStatus())) {
@@ -151,7 +151,7 @@ public class ContaReceberService {
     }
 
     @Transactional
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         ContaReceber conta = contaReceberRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Conta a receber não encontrada: " + id));
         if ("RECEBIDA".equals(conta.getStatus()) || "PARCIAL".equals(conta.getStatus())) {
@@ -182,7 +182,7 @@ public class ContaReceberService {
             conta.setNumeroParcela(p.getNumeroParcela());
             conta.setTotalParcelas(total);
             conta.setDescricao("Parcela " + p.getNumeroParcela() + "/" + total
-                    + " da nota " + nota.getNumero() + " - " + nota.getCliente().getNome());
+                    + " da nota " + nota.getNumero() + " - " + nota.getCliente().getCliente());
 
             BigDecimal valorParcela = valorTotal
                     .multiply(p.getPercentual())

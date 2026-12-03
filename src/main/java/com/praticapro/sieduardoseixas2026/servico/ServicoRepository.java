@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ServicoRepository extends JpaRepository<Servico, Long> {
+public interface ServicoRepository extends JpaRepository<Servico, Integer> {
 
     Optional<Servico> findByCodigo(String codigo);
 
@@ -15,7 +15,7 @@ public interface ServicoRepository extends JpaRepository<Servico, Long> {
 
     List<Servico> findByAtivoTrue();
 
-    List<Servico> findByCategoriaId(Long categoriaId);
+    List<Servico> findByCategoriaId(Integer categoriaId);
 
     boolean existsByCodigo(String codigo);
 }

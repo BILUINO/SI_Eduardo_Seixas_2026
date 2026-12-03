@@ -7,13 +7,13 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Repository
-public interface ContaPagarRepository extends JpaRepository<ContaPagar, Long> {
+public interface ContaPagarRepository extends JpaRepository<ContaPagar, Integer> {
 
     List<ContaPagar> findByStatus(String status);
 
-    List<ContaPagar> findByFornecedorId(Long fornecedorId);
+    List<ContaPagar> findByFornecedorId(Integer fornecedorId);
 
-    List<ContaPagar> findByNotaEntradaId(Long notaEntradaId);
+    List<ContaPagar> findByNotaEntradaId(Integer notaEntradaId);
 
     List<ContaPagar> findByDataVencimentoBetween(LocalDate inicio, LocalDate fim);
 

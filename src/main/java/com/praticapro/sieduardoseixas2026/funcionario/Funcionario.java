@@ -19,7 +19,7 @@ public class Funcionario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(name = "funcionario", nullable = false, length = 255)
     private String funcionario;
@@ -45,12 +45,6 @@ public class Funcionario {
     @Column(name = "estado_civil", length = 1)
     private String estadoCivil;
 
-    @Column(name = "email", length = 255)
-    private String email;
-
-    @Column(name = "telefone", length = 20)
-    private String telefone;
-
     @Column(name = "cep", length = 8)
     private String cep;
 
@@ -69,10 +63,6 @@ public class Funcionario {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "cidade_id")
     private Cidade cidade;
-
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "nacionalidade_id")
-    private Pais nacionalidade;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "funcao_funcionario_id", nullable = false)
@@ -113,6 +103,24 @@ public class Funcionario {
 
     @Column(name = "usuario_alteracao", length = 100)
     private String usuarioAlteracao;
+
+    // ADICIONA
+    @Column(name = "comissao", precision = 5, scale = 2)
+    private BigDecimal comissao = BigDecimal.ZERO;
+
+    @Column(name = "contato", length = 60)
+    private String contato;
+
+    @Column(name = "nacionalidade", length = 30)
+    private String nacionalidade;
+
+    // MUDA email pra opcional (remove nullable = false se tiver)
+    @Column(name = "email", length = 60)
+    private String email;
+
+    // TELEFONE continua obrigatório
+    @Column(name = "telefone", nullable = false, length = 15)
+    private String telefone;
 
     @PrePersist
     public void prePersist() {

@@ -15,7 +15,7 @@ public class ParcelaCondicaoPagamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "condicao_pagamento_id", nullable = false)

@@ -20,15 +20,17 @@ public class UnidadeMedidaService {
         return unidadeMedidaRepository.findByAtivoTrue();
     }
 
-    public Optional<UnidadeMedida> buscarPorId(Long id) {
+    public Optional<UnidadeMedida> buscarPorId(Integer id) {
         return unidadeMedidaRepository.findById(id);
     }
 
     public UnidadeMedida salvar(UnidadeMedida unidadeMedida) {
+        validar(unidadeMedida);
         return unidadeMedidaRepository.save(unidadeMedida);
     }
 
-    public UnidadeMedida atualizar(Long id, UnidadeMedida unidadeAtualizada) {
+    public UnidadeMedida atualizar(Integer id, UnidadeMedida unidadeAtualizada) {
+        validar(unidadeAtualizada);
         return unidadeMedidaRepository.findById(id).map(unidade -> {
             unidade.setNome(unidadeAtualizada.getNome());
             unidade.setSigla(unidadeAtualizada.getSigla());
@@ -37,7 +39,19 @@ public class UnidadeMedidaService {
         }).orElseThrow(() -> new RuntimeException("Unidade de medida não encontrada com id: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
+        if (!unidadeMedidaRepository.existsById(id)) {
+            throw new RuntimeException("Unidade de medida não encontrada com id: " + id);
+        }
         unidadeMedidaRepository.deleteById(id);
+    }
+
+    private void validar(UnidadeMedida u) {
+        if (u.getNome() == null || u.getNome().trim().isEmpty()) {
+            throw new RuntimeException("Nome é obrigatório");
+        }
+        if (u.getSigla() == null || u.getSigla().trim().isEmpty()) {
+            throw new RuntimeException("Sigla é obrigatória");
+        }
     }
 }

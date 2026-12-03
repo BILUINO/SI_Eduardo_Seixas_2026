@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface FuncionarioRepository extends JpaRepository<Funcionario, Long> {
+public interface FuncionarioRepository extends JpaRepository<Funcionario, Integer> {
 
     Optional<Funcionario> findByCpf(String cpf);
 
@@ -19,7 +19,7 @@ public interface FuncionarioRepository extends JpaRepository<Funcionario, Long> 
 
     List<Funcionario> findByDataDemissaoIsNull();
 
-    List<Funcionario> findByFuncaoFuncionarioId(Long funcaoId);
+    List<Funcionario> findByFuncaoFuncionarioId(Integer funcaoId);
 
     boolean existsByCpf(String cpf);
 

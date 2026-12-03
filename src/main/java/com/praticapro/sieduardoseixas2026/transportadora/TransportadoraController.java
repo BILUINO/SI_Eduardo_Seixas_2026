@@ -24,14 +24,7 @@ public class TransportadoraController {
         return ResponseEntity.ok(transportadoraService.listarAtivos());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Transportadora> buscarPorId(@PathVariable Long id) {
-        return transportadoraService.buscarPorId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
-
-    @GetMapping("/cpf-cnpj/{cpfCnpj}")
+    @GetMapping("/{cpfCnpj}")
     public ResponseEntity<Transportadora> buscarPorCpfCnpj(@PathVariable String cpfCnpj) {
         return transportadoraService.buscarPorCpfCnpj(cpfCnpj)
                 .map(ResponseEntity::ok)
@@ -57,28 +50,28 @@ public class TransportadoraController {
         }
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody Transportadora transportadora) {
+    @PutMapping("/{cpfCnpj}")
+    public ResponseEntity<?> atualizar(@PathVariable String cpfCnpj, @RequestBody Transportadora transportadora) {
         try {
-            return ResponseEntity.ok(transportadoraService.atualizar(id, transportadora));
+            return ResponseEntity.ok(transportadoraService.atualizar(cpfCnpj, transportadora));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    @PatchMapping("/{id}/inativar")
-    public ResponseEntity<?> inativar(@PathVariable Long id) {
+    @PatchMapping("/{cpfCnpj}/inativar")
+    public ResponseEntity<?> inativar(@PathVariable String cpfCnpj) {
         try {
-            return ResponseEntity.ok(transportadoraService.inativar(id));
+            return ResponseEntity.ok(transportadoraService.inativar(cpfCnpj));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
+    @DeleteMapping("/{cpfCnpj}")
+    public ResponseEntity<?> deletar(@PathVariable String cpfCnpj) {
         try {
-            transportadoraService.deletar(id);
+            transportadoraService.deletar(cpfCnpj);
             return ResponseEntity.noContent().build();
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());

@@ -20,13 +20,8 @@ public class TransportadoraService {
         return transportadoraRepository.findByAtivoTrue();
     }
 
-    public Optional<Transportadora> buscarPorId(Long id) {
-        return transportadoraRepository.findById(id);
-    }
-
     public Optional<Transportadora> buscarPorCpfCnpj(String cpfCnpj) {
-        String limpo = cpfCnpj == null ? null : cpfCnpj.replaceAll("[^0-9]", "");
-        return transportadoraRepository.findByCpfCnpj(limpo);
+        return transportadoraRepository.findById(limpar(cpfCnpj));
     }
 
     public List<Transportadora> buscarPorNome(String nome) {
@@ -39,23 +34,22 @@ public class TransportadoraService {
 
     public Transportadora salvar(Transportadora t) {
         validar(t);
-        if (t.getCpfCnpj() != null) {
-            String limpo = t.getCpfCnpj().replaceAll("[^0-9]", "");
-            if (transportadoraRepository.existsByCpfCnpj(limpo)) {
-                throw new RuntimeException("Já existe uma transportadora cadastrada com este CPF/CNPJ");
-            }
+        String chave = limpar(t.getCpfCnpj());
+        if (transportadoraRepository.existsById(chave)) {
+            throw new RuntimeException("Já existe uma transportadora com este CPF/CNPJ: " + chave);
         }
+        t.setCpfCnpj(chave);
         vincularFilhos(t);
         return transportadoraRepository.save(t);
     }
 
-    public Transportadora atualizar(Long id, Transportadora atualizado) {
-        return transportadoraRepository.findById(id).map(t -> {
+    public Transportadora atualizar(String cpfCnpj, Transportadora atualizado) {
+        String chave = limpar(cpfCnpj);
+        return transportadoraRepository.findById(chave).map(t -> {
             validar(atualizado);
             t.setTransportadora(atualizado.getTransportadora());
             t.setApelido(atualizado.getApelido());
             t.setTipo(atualizado.getTipo());
-            t.setCpfCnpj(atualizado.getCpfCnpj());
             t.setRgIe(atualizado.getRgIe());
             t.setAntt(atualizado.getAntt());
             t.setCep(atualizado.getCep());
@@ -76,7 +70,6 @@ public class TransportadoraService {
                     t.getEmails().add(e);
                 });
             }
-
             t.getTelefones().clear();
             if (atualizado.getTelefones() != null) {
                 atualizado.getTelefones().forEach(tel -> {
@@ -86,21 +79,27 @@ public class TransportadoraService {
             }
 
             return transportadoraRepository.save(t);
-        }).orElseThrow(() -> new RuntimeException("Transportadora não encontrada: " + id));
+        }).orElseThrow(() -> new RuntimeException("Transportadora não encontrada: " + chave));
     }
 
-    public void deletar(Long id) {
-        if (!transportadoraRepository.existsById(id)) {
-            throw new RuntimeException("Transportadora não encontrada: " + id);
+    public void deletar(String cpfCnpj) {
+        String chave = limpar(cpfCnpj);
+        if (!transportadoraRepository.existsById(chave)) {
+            throw new RuntimeException("Transportadora não encontrada: " + chave);
         }
-        transportadoraRepository.deleteById(id);
+        transportadoraRepository.deleteById(chave);
     }
 
-    public Transportadora inativar(Long id) {
-        return transportadoraRepository.findById(id).map(t -> {
+    public Transportadora inativar(String cpfCnpj) {
+        String chave = limpar(cpfCnpj);
+        return transportadoraRepository.findById(chave).map(t -> {
             t.setAtivo(false);
             return transportadoraRepository.save(t);
-        }).orElseThrow(() -> new RuntimeException("Transportadora não encontrada: " + id));
+        }).orElseThrow(() -> new RuntimeException("Transportadora não encontrada: " + chave));
+    }
+
+    private String limpar(String cpfCnpj) {
+        return cpfCnpj == null ? null : cpfCnpj.replaceAll("[^0-9]", "");
     }
 
     private void validar(Transportadora t) {
@@ -110,27 +109,24 @@ public class TransportadoraService {
         if (t.getTipo() == null || (t.getTipo() != 1 && t.getTipo() != 2)) {
             throw new RuntimeException("Tipo inválido. Use 1 (PF) ou 2 (PJ)");
         }
-        if (t.getCpfCnpj() != null) {
-            String limpo = t.getCpfCnpj().replaceAll("[^0-9]", "");
-            if (t.getTipo() == 1 && limpo.length() != 11) {
-                throw new RuntimeException("CPF deve ter 11 dígitos");
-            }
-            if (t.getTipo() == 2 && limpo.length() != 14) {
-                throw new RuntimeException("CNPJ deve ter 14 dígitos");
-            }
+        if (t.getCpfCnpj() == null || t.getCpfCnpj().trim().isEmpty()) {
+            throw new RuntimeException("CPF/CNPJ é obrigatório");
+        }
+        String limpo = limpar(t.getCpfCnpj());
+        if (t.getTipo() == 1 && limpo.length() != 11) {
+            throw new RuntimeException("CPF deve ter 11 dígitos");
+        }
+        if (t.getTipo() == 2 && limpo.length() != 14) {
+            throw new RuntimeException("CNPJ deve ter 14 dígitos");
         }
     }
 
     private void vincularFilhos(Transportadora t) {
         if (t.getEmails() != null) {
-            for (TransportadoraEmail e : t.getEmails()) {
-                e.setTransportadora(t);
-            }
+            for (TransportadoraEmail e : t.getEmails()) e.setTransportadora(t);
         }
         if (t.getTelefones() != null) {
-            for (TransportadoraTelefone tel : t.getTelefones()) {
-                tel.setTransportadora(t);
-            }
+            for (TransportadoraTelefone tel : t.getTelefones()) tel.setTransportadora(t);
         }
     }
 }

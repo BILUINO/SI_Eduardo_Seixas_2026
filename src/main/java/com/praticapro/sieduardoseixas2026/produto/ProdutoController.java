@@ -15,56 +15,76 @@ public class ProdutoController {
     private ProdutoService produtoService;
 
     @GetMapping
-    public List<Produto> listarTodos() {
-        return produtoService.listarTodos();
+    public ResponseEntity<List<Produto>> listarTodos() {
+        return ResponseEntity.ok(produtoService.listarTodos());
     }
 
     @GetMapping("/ativos")
-    public List<Produto> listarAtivos() {
-        return produtoService.listarAtivos();
+    public ResponseEntity<List<Produto>> listarAtivos() {
+        return ResponseEntity.ok(produtoService.listarAtivos());
     }
 
     @GetMapping("/abaixo-minimo")
-    public List<Produto> listarAbaixoDoMinimo() {
-        return produtoService.listarAbaixoDoMinimo();
+    public ResponseEntity<List<Produto>> listarAbaixoDoMinimo() {
+        return ResponseEntity.ok(produtoService.listarAbaixoDoMinimo());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Produto> buscarPorId(@PathVariable Long id) {
-        return produtoService.buscarPorId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
-
-    @GetMapping("/codigo-barras/{codigo}")
-    public ResponseEntity<Produto> buscarPorCodigoBarras(@PathVariable String codigo) {
-        return produtoService.buscarPorCodigoBarras(codigo)
+    @GetMapping("/{codigo}")
+    public ResponseEntity<Produto> buscarPorCodigo(@PathVariable String codigo) {
+        return produtoService.buscarPorCodigo(codigo)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/buscar")
-    public List<Produto> buscarPorNome(@RequestParam String nome) {
-        return produtoService.buscarPorNome(nome);
+    public ResponseEntity<List<Produto>> buscarPorNome(@RequestParam String nome) {
+        return ResponseEntity.ok(produtoService.buscarPorNome(nome));
+    }
+
+    @GetMapping("/categoria/{categoriaId}")
+    public ResponseEntity<List<Produto>> buscarPorCategoria(@PathVariable Integer categoriaId) {
+        return ResponseEntity.ok(produtoService.buscarPorCategoria(categoriaId));
+    }
+
+    @GetMapping("/marca/{marcaId}")
+    public ResponseEntity<List<Produto>> buscarPorMarca(@PathVariable Integer marcaId) {
+        return ResponseEntity.ok(produtoService.buscarPorMarca(marcaId));
     }
 
     @PostMapping
-    public Produto salvar(@RequestBody Produto produto) {
-        return produtoService.salvar(produto);
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Produto> atualizar(@PathVariable Long id, @RequestBody Produto produto) {
+    public ResponseEntity<?> criar(@RequestBody Produto produto) {
         try {
-            return ResponseEntity.ok(produtoService.atualizar(id, produto));
+            return ResponseEntity.ok(produtoService.salvar(produto));
         } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
-        produtoService.deletar(id);
-        return ResponseEntity.noContent().build();
+    @PutMapping("/{codigo}")
+    public ResponseEntity<?> atualizar(@PathVariable String codigo, @RequestBody Produto produto) {
+        try {
+            return ResponseEntity.ok(produtoService.atualizar(codigo, produto));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @PatchMapping("/{codigo}/inativar")
+    public ResponseEntity<?> inativar(@PathVariable String codigo) {
+        try {
+            return ResponseEntity.ok(produtoService.inativar(codigo));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @DeleteMapping("/{codigo}")
+    public ResponseEntity<?> deletar(@PathVariable String codigo) {
+        try {
+            produtoService.deletar(codigo);
+            return ResponseEntity.noContent().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }

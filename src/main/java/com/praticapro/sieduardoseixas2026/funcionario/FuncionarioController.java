@@ -32,7 +32,7 @@ public class FuncionarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Funcionario> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Funcionario> buscarPorId(@PathVariable Integer id) {
         return funcionarioService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -58,7 +58,7 @@ public class FuncionarioController {
     }
 
     @GetMapping("/funcao/{funcaoId}")
-    public ResponseEntity<List<Funcionario>> buscarPorFuncao(@PathVariable Long funcaoId) {
+    public ResponseEntity<List<Funcionario>> buscarPorFuncao(@PathVariable Integer funcaoId) {
         return ResponseEntity.ok(funcionarioService.buscarPorFuncao(funcaoId));
     }
 
@@ -72,7 +72,7 @@ public class FuncionarioController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody Funcionario funcionario) {
+    public ResponseEntity<?> atualizar(@PathVariable Integer id, @RequestBody Funcionario funcionario) {
         try {
             return ResponseEntity.ok(funcionarioService.atualizar(id, funcionario));
         } catch (RuntimeException e) {
@@ -81,7 +81,7 @@ public class FuncionarioController {
     }
 
     @PatchMapping("/{id}/inativar")
-    public ResponseEntity<?> inativar(@PathVariable Long id) {
+    public ResponseEntity<?> inativar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(funcionarioService.inativar(id));
         } catch (RuntimeException e) {
@@ -90,7 +90,7 @@ public class FuncionarioController {
     }
 
     @PatchMapping("/{id}/demitir")
-    public ResponseEntity<?> demitir(@PathVariable Long id, @RequestBody(required = false) Map<String, String> body) {
+    public ResponseEntity<?> demitir(@PathVariable Integer id, @RequestBody(required = false) Map<String, String> body) {
         try {
             LocalDate dataDemissao = null;
             if (body != null && body.get("dataDemissao") != null) {
@@ -103,7 +103,7 @@ public class FuncionarioController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
+    public ResponseEntity<?> deletar(@PathVariable Integer id) {
         try {
             funcionarioService.deletar(id);
             return ResponseEntity.noContent().build();

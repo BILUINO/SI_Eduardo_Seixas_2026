@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface NotaSaidaRepository extends JpaRepository<NotaSaida, Long> {
+public interface NotaSaidaRepository extends JpaRepository<NotaSaida, Integer> {
 
-    List<NotaSaida> findByClienteId(Long clienteId);
+    List<NotaSaida> findByClienteId(Integer clienteId);
 
     List<NotaSaida> findByStatus(String status);
 

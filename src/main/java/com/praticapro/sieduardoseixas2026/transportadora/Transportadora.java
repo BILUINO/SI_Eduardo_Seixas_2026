@@ -12,26 +12,21 @@ import java.util.List;
 
 @Data
 @Entity
-@Table(name = "tb_transportadora", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_transportadora_cpf_cnpj", columnNames = "cpf_cnpj")
-})
+@Table(name = "tb_transportadora")
 public class Transportadora {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "cpf_cnpj", length = 14, nullable = false)
+    private String cpfCnpj;
 
-    @Column(name = "transportadora", nullable = false, length = 255)
+    @Column(name = "transportadora", nullable = false, length = 70)
     private String transportadora;
 
-    @Column(name = "apelido", length = 255)
+    @Column(name = "apelido", length = 30)
     private String apelido;
 
     @Column(name = "tipo", nullable = false)
     private Integer tipo;
-
-    @Column(name = "cpf_cnpj", length = 14)
-    private String cpfCnpj;
 
     @Column(name = "rg_ie", length = 20)
     private String rgIe;
@@ -42,16 +37,16 @@ public class Transportadora {
     @Column(name = "cep", length = 8)
     private String cep;
 
-    @Column(name = "logradouro", length = 255)
+    @Column(name = "logradouro", length = 60)
     private String logradouro;
 
-    @Column(name = "numero", length = 20)
+    @Column(name = "numero", length = 10)
     private String numero;
 
-    @Column(name = "complemento", length = 100)
+    @Column(name = "complemento", length = 60)
     private String complemento;
 
-    @Column(name = "bairro", length = 100)
+    @Column(name = "bairro", length = 30)
     private String bairro;
 
     @ManyToOne(fetch = FetchType.EAGER)
@@ -62,7 +57,7 @@ public class Transportadora {
     @JoinColumn(name = "nacionalidade_id")
     private Pais nacionalidade;
 
-    @Column(name = "observacao", length = 500)
+    @Column(name = "observacao", length = 300)
     private String observacao;
 
     @Column(name = "ativo", nullable = false)

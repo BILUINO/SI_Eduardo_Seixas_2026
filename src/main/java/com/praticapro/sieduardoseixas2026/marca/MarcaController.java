@@ -25,7 +25,7 @@ public class MarcaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Marca> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Marca> buscarPorId(@PathVariable Integer id) {
         return marcaService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -37,7 +37,7 @@ public class MarcaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Marca> atualizar(@PathVariable Long id, @RequestBody Marca marca) {
+    public ResponseEntity<Marca> atualizar(@PathVariable Integer id, @RequestBody Marca marca) {
         try {
             return ResponseEntity.ok(marcaService.atualizar(id, marca));
         } catch (RuntimeException e) {
@@ -46,7 +46,7 @@ public class MarcaController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         marcaService.deletar(id);
         return ResponseEntity.noContent().build();
     }

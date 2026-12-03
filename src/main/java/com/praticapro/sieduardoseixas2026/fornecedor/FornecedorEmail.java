@@ -13,7 +13,7 @@ public class FornecedorEmail {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "fornecedor_id", nullable = false)

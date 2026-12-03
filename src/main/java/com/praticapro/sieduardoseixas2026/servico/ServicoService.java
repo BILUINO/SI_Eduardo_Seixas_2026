@@ -21,7 +21,7 @@ public class ServicoService {
         return servicoRepository.findByAtivoTrue();
     }
 
-    public Optional<Servico> buscarPorId(Long id) {
+    public Optional<Servico> buscarPorId(Integer id) {
         return servicoRepository.findById(id);
     }
 
@@ -33,7 +33,7 @@ public class ServicoService {
         return servicoRepository.findByServicoContainingIgnoreCase(nome);
     }
 
-    public List<Servico> buscarPorCategoria(Long categoriaId) {
+    public List<Servico> buscarPorCategoria(Integer categoriaId) {
         return servicoRepository.findByCategoriaId(categoriaId);
     }
 
@@ -46,7 +46,7 @@ public class ServicoService {
         return servicoRepository.save(servico);
     }
 
-    public Servico atualizar(Long id, Servico atualizado) {
+    public Servico atualizar(Integer id, Servico atualizado) {
         return servicoRepository.findById(id).map(s -> {
             validar(atualizado);
 
@@ -58,7 +58,6 @@ public class ServicoService {
 
             s.setCodigo(atualizado.getCodigo());
             s.setServico(atualizado.getServico());
-            s.setDescricao(atualizado.getDescricao());
             s.setPreco(atualizado.getPreco());
             s.setCusto(atualizado.getCusto());
             s.setTempoEstimadoMinutos(atualizado.getTempoEstimadoMinutos());
@@ -67,19 +66,21 @@ public class ServicoService {
             s.setObservacao(atualizado.getObservacao());
             s.setAtivo(atualizado.getAtivo());
             s.setUsuarioAlteracao(atualizado.getUsuarioAlteracao());
+            s.setPercentualDesconto(atualizado.getPercentualDesconto());
+            s.setImagemUrl(atualizado.getImagemUrl());
 
             return servicoRepository.save(s);
         }).orElseThrow(() -> new RuntimeException("Serviço não encontrado: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         if (!servicoRepository.existsById(id)) {
             throw new RuntimeException("Serviço não encontrado: " + id);
         }
         servicoRepository.deleteById(id);
     }
 
-    public Servico inativar(Long id) {
+    public Servico inativar(Integer id) {
         return servicoRepository.findById(id).map(s -> {
             s.setAtivo(false);
             return servicoRepository.save(s);

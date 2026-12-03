@@ -25,7 +25,7 @@ public class VeiculoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Veiculo> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Veiculo> buscarPorId(@PathVariable Integer id) {
         return veiculoService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -44,7 +44,7 @@ public class VeiculoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Veiculo> atualizar(@PathVariable Long id, @RequestBody Veiculo veiculo) {
+    public ResponseEntity<Veiculo> atualizar(@PathVariable Integer id, @RequestBody Veiculo veiculo) {
         try {
             return ResponseEntity.ok(veiculoService.atualizar(id, veiculo));
         } catch (RuntimeException e) {
@@ -53,7 +53,7 @@ public class VeiculoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         veiculoService.deletar(id);
         return ResponseEntity.noContent().build();
     }

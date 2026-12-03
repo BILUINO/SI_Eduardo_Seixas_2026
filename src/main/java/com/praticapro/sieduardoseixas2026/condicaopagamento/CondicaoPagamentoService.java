@@ -25,7 +25,7 @@ public class CondicaoPagamentoService {
         return condicaoPagamentoRepository.findByAVistaTrue();
     }
 
-    public Optional<CondicaoPagamento> buscarPorId(Long id) {
+    public Optional<CondicaoPagamento> buscarPorId(Integer id) {
         return condicaoPagamentoRepository.findById(id);
     }
 
@@ -39,7 +39,7 @@ public class CondicaoPagamentoService {
         return condicaoPagamentoRepository.save(condicao);
     }
 
-    public CondicaoPagamento atualizar(Long id, CondicaoPagamento atualizado) {
+    public CondicaoPagamento atualizar(Integer id, CondicaoPagamento atualizado) {
         return condicaoPagamentoRepository.findById(id).map(c -> {
             validar(atualizado);
             c.setCondicaoPagamento(atualizado.getCondicaoPagamento());
@@ -64,14 +64,14 @@ public class CondicaoPagamentoService {
         }).orElseThrow(() -> new RuntimeException("Condição de Pagamento não encontrada: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         if (!condicaoPagamentoRepository.existsById(id)) {
             throw new RuntimeException("Condição de Pagamento não encontrada: " + id);
         }
         condicaoPagamentoRepository.deleteById(id);
     }
 
-    public CondicaoPagamento inativar(Long id) {
+    public CondicaoPagamento inativar(Integer id) {
         return condicaoPagamentoRepository.findById(id).map(c -> {
             c.setAtivo(false);
             return condicaoPagamentoRepository.save(c);

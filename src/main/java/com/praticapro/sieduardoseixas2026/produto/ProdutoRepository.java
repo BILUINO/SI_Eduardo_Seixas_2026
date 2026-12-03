@@ -1,21 +1,18 @@
 package com.praticapro.sieduardoseixas2026.produto;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
-public interface ProdutoRepository extends JpaRepository<Produto, Long> {
-
-    List<Produto> findByAtivoTrue();
-
-    Optional<Produto> findByCodigoBarras(String codigoBarras);
+@Repository
+public interface ProdutoRepository extends JpaRepository<Produto, String> {
 
     List<Produto> findByNomeContainingIgnoreCase(String nome);
 
-    List<Produto> findByMarcaId(Long marcaId);
+    List<Produto> findByAtivoTrue();
 
-    List<Produto> findByCategoriaId(Long categoriaId);
+    List<Produto> findByCategoriaId(Integer categoriaId);
 
-    List<Produto> findByQuantidadeLessThanEqual(Integer quantidade);
+    List<Produto> findByMarcaId(Integer marcaId);
 }

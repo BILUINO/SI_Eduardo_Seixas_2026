@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface CondicaoPagamentoRepository extends JpaRepository<CondicaoPagamento, Long> {
+public interface CondicaoPagamentoRepository extends JpaRepository<CondicaoPagamento, Integer> {
 
     List<CondicaoPagamento> findByCondicaoPagamentoContainingIgnoreCase(String nome);
 

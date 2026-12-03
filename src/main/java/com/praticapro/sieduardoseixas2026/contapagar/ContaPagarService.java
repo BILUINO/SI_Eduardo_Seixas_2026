@@ -36,11 +36,11 @@ public class ContaPagarService {
         return contaPagarRepository.findByStatusAndDataVencimentoBefore("ABERTA", LocalDate.now());
     }
 
-    public List<ContaPagar> listarPorFornecedor(Long fornecedorId) {
+    public List<ContaPagar> listarPorFornecedor(Integer fornecedorId) {
         return contaPagarRepository.findByFornecedorId(fornecedorId);
     }
 
-    public List<ContaPagar> listarPorNotaEntrada(Long notaEntradaId) {
+    public List<ContaPagar> listarPorNotaEntrada(Integer notaEntradaId) {
         return contaPagarRepository.findByNotaEntradaId(notaEntradaId);
     }
 
@@ -48,7 +48,7 @@ public class ContaPagarService {
         return contaPagarRepository.findByDataVencimentoBetween(inicio, fim);
     }
 
-    public Optional<ContaPagar> buscarPorId(Long id) {
+    public Optional<ContaPagar> buscarPorId(Integer id) {
         return contaPagarRepository.findById(id);
     }
 
@@ -60,7 +60,7 @@ public class ContaPagarService {
     }
 
     @Transactional
-    public ContaPagar atualizar(Long id, ContaPagar atualizada) {
+    public ContaPagar atualizar(Integer id, ContaPagar atualizada) {
         return contaPagarRepository.findById(id).map(c -> {
             if ("PAGA".equals(c.getStatus())) {
                 throw new RuntimeException("Não é possível editar uma conta já paga");
@@ -81,12 +81,15 @@ public class ContaPagarService {
             c.setDataVencimento(atualizada.getDataVencimento());
             c.setObservacao(atualizada.getObservacao());
             c.setUsuarioAlteracao(atualizada.getUsuarioAlteracao());
+            c.setContaPagar(atualizada.getContaPagar());
+            c.setStatus(atualizada.getStatus());
+            c.setValorPago(atualizada.getValorPago());
             return contaPagarRepository.save(c);
         }).orElseThrow(() -> new RuntimeException("Conta a pagar não encontrada: " + id));
     }
 
     @Transactional
-    public ContaPagar pagar(Long id, BigDecimal valorPago, LocalDate dataPagamento,
+    public ContaPagar pagar(Integer id, BigDecimal valorPago, LocalDate dataPagamento,
                             BigDecimal juros, BigDecimal multa, BigDecimal desconto) {
         ContaPagar conta = contaPagarRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Conta a pagar não encontrada: " + id));
@@ -127,7 +130,7 @@ public class ContaPagarService {
     }
 
     @Transactional
-    public ContaPagar estornar(Long id) {
+    public ContaPagar estornar(Integer id) {
         ContaPagar conta = contaPagarRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Conta a pagar não encontrada: " + id));
         if (!"PAGA".equals(conta.getStatus()) && !"PARCIAL".equals(conta.getStatus())) {
@@ -140,7 +143,7 @@ public class ContaPagarService {
     }
 
     @Transactional
-    public ContaPagar cancelar(Long id) {
+    public ContaPagar cancelar(Integer id) {
         ContaPagar conta = contaPagarRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Conta a pagar não encontrada: " + id));
         if ("PAGA".equals(conta.getStatus())) {
@@ -151,7 +154,7 @@ public class ContaPagarService {
     }
 
     @Transactional
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         ContaPagar conta = contaPagarRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Conta a pagar não encontrada: " + id));
         if ("PAGA".equals(conta.getStatus()) || "PARCIAL".equals(conta.getStatus())) {
@@ -209,6 +212,12 @@ public class ContaPagarService {
         }
         if (c.getDataEmissao() != null && c.getDataVencimento().isBefore(c.getDataEmissao())) {
             throw new RuntimeException("Vencimento não pode ser anterior à emissão");
+        }
+        if (c.getContaPagar() == null || c.getContaPagar().trim().isEmpty()) {
+            throw new RuntimeException("Descrição da conta é obrigatória");
+        }
+        if (c.getFornecedor() == null) {
+            throw new RuntimeException("Fornecedor é obrigatório");
         }
     }
 }

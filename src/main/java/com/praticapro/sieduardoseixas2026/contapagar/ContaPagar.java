@@ -16,9 +16,9 @@ public class ContaPagar {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
-    @Column(name = "numero_documento", length = 50)
+    @Column(name = "numero_documento", length = 60)
     private String numeroDocumento;
 
     @Column(name = "numero_parcela", nullable = false)
@@ -83,6 +83,9 @@ public class ContaPagar {
 
     @Column(name = "usuario_alteracao", length = 100)
     private String usuarioAlteracao;
+
+    @Column(name = "conta_pagar", nullable = false, length = 200)
+    private String contaPagar;
 
     @PrePersist
     public void prePersist() {

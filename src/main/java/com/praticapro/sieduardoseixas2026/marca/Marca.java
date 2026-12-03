@@ -12,10 +12,10 @@ public class Marca {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
-    @Column(nullable = false, length = 60)
-    private String nome;
+    @Column(name = "marca", nullable = false, length = 60)
+    private String marca;
 
     @Column(nullable = false)
     private Boolean ativo = true;

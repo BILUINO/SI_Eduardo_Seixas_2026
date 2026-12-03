@@ -12,10 +12,10 @@ public class Categoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
-    @Column(nullable = false, length = 60)
-    private String nome;
+    @Column(name = "categoria", nullable = false, length = 60)
+    private String categoria;
 
     @Column(nullable = false)
     private Boolean ativo = true;
@@ -30,6 +30,8 @@ public class Categoria {
     public void prePersist() {
         this.dataCadastro = LocalDateTime.now();
         this.ultimaModificacao = LocalDateTime.now();
+        this.dataCadastro = LocalDateTime.now();
+        if (this.ativo == null) this.ativo = true;
     }
 
     @PreUpdate

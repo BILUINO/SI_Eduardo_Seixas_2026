@@ -20,7 +20,7 @@ public class EstadoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Estado> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Estado> buscarPorId(@PathVariable Integer id) {
         return estadoService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -32,7 +32,7 @@ public class EstadoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Estado> atualizar(@PathVariable Long id, @RequestBody Estado estado) {
+    public ResponseEntity<Estado> atualizar(@PathVariable Integer id, @RequestBody Estado estado) {
         try {
             return ResponseEntity.ok(estadoService.atualizar(id, estado));
         } catch (RuntimeException e) {
@@ -41,7 +41,7 @@ public class EstadoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         estadoService.deletar(id);
         return ResponseEntity.noContent().build();
     }

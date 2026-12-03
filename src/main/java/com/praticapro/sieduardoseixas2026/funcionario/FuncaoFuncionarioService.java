@@ -20,7 +20,7 @@ public class FuncaoFuncionarioService {
         return funcaoFuncionarioRepository.findByAtivoTrue();
     }
 
-    public Optional<FuncaoFuncionario> buscarPorId(Long id) {
+    public Optional<FuncaoFuncionario> buscarPorId(Integer id) {
         return funcaoFuncionarioRepository.findById(id);
     }
 
@@ -28,10 +28,9 @@ public class FuncaoFuncionarioService {
         return funcaoFuncionarioRepository.save(funcao);
     }
 
-    public FuncaoFuncionario atualizar(Long id, FuncaoFuncionario funcaoAtualizada) {
+    public FuncaoFuncionario atualizar(Integer id, FuncaoFuncionario funcaoAtualizada) {
         return funcaoFuncionarioRepository.findById(id).map(funcao -> {
             funcao.setNome(funcaoAtualizada.getNome());
-            funcao.setDescricao(funcaoAtualizada.getDescricao());
             funcao.setSalarioBase(funcaoAtualizada.getSalarioBase());
             funcao.setCargaHoraria(funcaoAtualizada.getCargaHoraria());
             funcao.setRequerCnh(funcaoAtualizada.getRequerCnh());
@@ -41,7 +40,7 @@ public class FuncaoFuncionarioService {
         }).orElseThrow(() -> new RuntimeException("Função não encontrada com id: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         funcaoFuncionarioRepository.deleteById(id);
     }
 }

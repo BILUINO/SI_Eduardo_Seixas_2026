@@ -22,13 +22,25 @@ public class Fornecedor {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(name = "fornecedor", nullable = false, length = 255)
     private String fornecedor;
 
     @Column(name = "apelido", length = 255)
     private String apelido;
+
+    @Column(name = "nome_fantasia", length = 60)
+    private String nomeFantasia;
+
+    @Column(name = "email", nullable = false, length = 60)
+    private String email;
+
+    @Column(name = "telefone", nullable = false, length = 15)
+    private String telefone;
+
+    @Column(name = "contato", length = 60)
+    private String contato;
 
     @Column(name = "tipo", nullable = false)
     private Integer tipo;

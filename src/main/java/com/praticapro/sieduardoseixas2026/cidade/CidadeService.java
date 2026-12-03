@@ -16,25 +16,42 @@ public class CidadeService {
         return cidadeRepository.findAll();
     }
 
-    public Optional<Cidade> buscarPorId(Long id) {
+    public List<Cidade> listarAtivos() {
+        return cidadeRepository.findByAtivoTrue();
+    }
+
+    public Optional<Cidade> buscarPorId(Integer id) {
         return cidadeRepository.findById(id);
     }
 
     public Cidade salvar(Cidade cidade) {
+        validar(cidade);
         return cidadeRepository.save(cidade);
     }
 
-    public Cidade atualizar(Long id, Cidade cidadeAtualizada) {
-        return cidadeRepository.findById(id).map(cidade -> {
-            cidade.setNome(cidadeAtualizada.getNome());
-            cidade.setCodigoIbge(cidadeAtualizada.getCodigoIbge());
-            cidade.setEstado(cidadeAtualizada.getEstado());
-            cidade.setAtivo(cidadeAtualizada.getAtivo());
-            return cidadeRepository.save(cidade);
+    public Cidade atualizar(Integer id, Cidade cidadeAtualizada) {
+        validar(cidadeAtualizada);
+        return cidadeRepository.findById(id).map(c -> {
+            c.setNome(cidadeAtualizada.getNome());
+            c.setEstado(cidadeAtualizada.getEstado());
+            c.setAtivo(cidadeAtualizada.getAtivo());
+            return cidadeRepository.save(c);
         }).orElseThrow(() -> new RuntimeException("Cidade não encontrada com id: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
+        if (!cidadeRepository.existsById(id)) {
+            throw new RuntimeException("Cidade não encontrada com id: " + id);
+        }
         cidadeRepository.deleteById(id);
+    }
+
+    private void validar(Cidade c) {
+        if (c.getNome() == null || c.getNome().trim().isEmpty()) {
+            throw new RuntimeException("Nome da cidade é obrigatório");
+        }
+        if (c.getEstado() == null || c.getEstado().getId() == null) {
+            throw new RuntimeException("Estado é obrigatório");
+        }
     }
 }

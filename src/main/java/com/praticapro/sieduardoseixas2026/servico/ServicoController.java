@@ -25,7 +25,7 @@ public class ServicoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Servico> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Servico> buscarPorId(@PathVariable Integer id) {
         return servicoService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -44,7 +44,7 @@ public class ServicoController {
     }
 
     @GetMapping("/categoria/{categoriaId}")
-    public ResponseEntity<List<Servico>> buscarPorCategoria(@PathVariable Long categoriaId) {
+    public ResponseEntity<List<Servico>> buscarPorCategoria(@PathVariable Integer categoriaId) {
         return ResponseEntity.ok(servicoService.buscarPorCategoria(categoriaId));
     }
 
@@ -58,7 +58,7 @@ public class ServicoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody Servico servico) {
+    public ResponseEntity<?> atualizar(@PathVariable Integer id, @RequestBody Servico servico) {
         try {
             return ResponseEntity.ok(servicoService.atualizar(id, servico));
         } catch (RuntimeException e) {
@@ -67,7 +67,7 @@ public class ServicoController {
     }
 
     @PatchMapping("/{id}/inativar")
-    public ResponseEntity<?> inativar(@PathVariable Long id) {
+    public ResponseEntity<?> inativar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(servicoService.inativar(id));
         } catch (RuntimeException e) {
@@ -76,7 +76,7 @@ public class ServicoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
+    public ResponseEntity<?> deletar(@PathVariable Integer id) {
         try {
             servicoService.deletar(id);
             return ResponseEntity.noContent().build();

@@ -25,7 +25,7 @@ public class FuncaoFuncionarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FuncaoFuncionario> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<FuncaoFuncionario> buscarPorId(@PathVariable Integer id) {
         return funcaoFuncionarioService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -37,7 +37,7 @@ public class FuncaoFuncionarioController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<FuncaoFuncionario> atualizar(@PathVariable Long id, @RequestBody FuncaoFuncionario funcao) {
+    public ResponseEntity<FuncaoFuncionario> atualizar(@PathVariable Integer id, @RequestBody FuncaoFuncionario funcao) {
         try {
             return ResponseEntity.ok(funcaoFuncionarioService.atualizar(id, funcao));
         } catch (RuntimeException e) {
@@ -46,7 +46,7 @@ public class FuncaoFuncionarioController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         funcaoFuncionarioService.deletar(id);
         return ResponseEntity.noContent().build();
     }

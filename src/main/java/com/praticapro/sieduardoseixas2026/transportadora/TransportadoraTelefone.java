@@ -13,10 +13,10 @@ public class TransportadoraTelefone {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "transportadora_id", nullable = false)
+    @JoinColumn(name = "transportadora_cpf_cnpj", nullable = false)
     @JsonBackReference("transportadora-telefone")
     private Transportadora transportadora;
 

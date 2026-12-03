@@ -1,4 +1,4 @@
--- pizzariagraff.categoria definição
+
 
 CREATE TABLE `categoria` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,

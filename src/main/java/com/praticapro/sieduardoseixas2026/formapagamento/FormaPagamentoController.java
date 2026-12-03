@@ -25,7 +25,7 @@ public class FormaPagamentoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FormaPagamento> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<FormaPagamento> buscarPorId(@PathVariable Integer id) {
         return formaPagamentoService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -37,7 +37,7 @@ public class FormaPagamentoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<FormaPagamento> atualizar(@PathVariable Long id, @RequestBody FormaPagamento formaPagamento) {
+    public ResponseEntity<FormaPagamento> atualizar(@PathVariable Integer id, @RequestBody FormaPagamento formaPagamento) {
         try {
             return ResponseEntity.ok(formaPagamentoService.atualizar(id, formaPagamento));
         } catch (RuntimeException e) {
@@ -46,7 +46,7 @@ public class FormaPagamentoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         formaPagamentoService.deletar(id);
         return ResponseEntity.noContent().build();
     }

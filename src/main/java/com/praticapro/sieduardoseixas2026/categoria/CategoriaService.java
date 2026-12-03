@@ -20,23 +20,34 @@ public class CategoriaService {
         return categoriaRepository.findByAtivoTrue();
     }
 
-    public Optional<Categoria> buscarPorId(Long id) {
+    public Optional<Categoria> buscarPorId(Integer id) {
         return categoriaRepository.findById(id);
     }
 
     public Categoria salvar(Categoria categoria) {
+        validar(categoria);
         return categoriaRepository.save(categoria);
     }
 
-    public Categoria atualizar(Long id, Categoria categoriaAtualizada) {
+    public Categoria atualizar(Integer id, Categoria categoriaAtualizada) {
+        validar(categoriaAtualizada);
         return categoriaRepository.findById(id).map(categoria -> {
-            categoria.setNome(categoriaAtualizada.getNome());
+            categoria.setCategoria(categoriaAtualizada.getCategoria());
             categoria.setAtivo(categoriaAtualizada.getAtivo());
             return categoriaRepository.save(categoria);
         }).orElseThrow(() -> new RuntimeException("Categoria não encontrada com id: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
+        if (!categoriaRepository.existsById(id)) {
+            throw new RuntimeException("Categoria não encontrada com id: " + id);
+        }
         categoriaRepository.deleteById(id);
+    }
+
+    private void validar(Categoria c) {
+        if (c.getCategoria() == null || c.getCategoria().trim().isEmpty()) {
+            throw new RuntimeException("Nome da categoria é obrigatório");
+        }
     }
 }

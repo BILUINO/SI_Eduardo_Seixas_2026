@@ -20,7 +20,7 @@ public class VeiculoService {
         return veiculoRepository.findByAtivoTrue();
     }
 
-    public Optional<Veiculo> buscarPorId(Long id) {
+    public Optional<Veiculo> buscarPorId(Integer id) {
         return veiculoRepository.findById(id);
     }
 
@@ -32,7 +32,7 @@ public class VeiculoService {
         return veiculoRepository.save(veiculo);
     }
 
-    public Veiculo atualizar(Long id, Veiculo veiculoAtualizado) {
+    public Veiculo atualizar(Integer id, Veiculo veiculoAtualizado) {
         return veiculoRepository.findById(id).map(veiculo -> {
             veiculo.setPlaca(veiculoAtualizado.getPlaca());
             veiculo.setModelo(veiculoAtualizado.getModelo());
@@ -44,7 +44,7 @@ public class VeiculoService {
         }).orElseThrow(() -> new RuntimeException("Veículo não encontrado com id: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         veiculoRepository.deleteById(id);
     }
 }

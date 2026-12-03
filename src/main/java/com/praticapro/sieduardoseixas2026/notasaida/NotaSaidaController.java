@@ -27,7 +27,7 @@ public class NotaSaidaController {
     }
 
     @GetMapping("/cliente/{clienteId}")
-    public ResponseEntity<List<NotaSaida>> listarPorCliente(@PathVariable Long clienteId) {
+    public ResponseEntity<List<NotaSaida>> listarPorCliente(@PathVariable Integer clienteId) {
         return ResponseEntity.ok(notaSaidaService.listarPorCliente(clienteId));
     }
 
@@ -39,7 +39,7 @@ public class NotaSaidaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<NotaSaida> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<NotaSaida> buscarPorId(@PathVariable Integer id) {
         return notaSaidaService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -55,7 +55,7 @@ public class NotaSaidaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody NotaSaida nota) {
+    public ResponseEntity<?> atualizar(@PathVariable Integer id, @RequestBody NotaSaida nota) {
         try {
             return ResponseEntity.ok(notaSaidaService.atualizar(id, nota));
         } catch (RuntimeException e) {
@@ -64,7 +64,7 @@ public class NotaSaidaController {
     }
 
     @PatchMapping("/{id}/confirmar")
-    public ResponseEntity<?> confirmar(@PathVariable Long id) {
+    public ResponseEntity<?> confirmar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(notaSaidaService.confirmar(id));
         } catch (RuntimeException e) {
@@ -73,7 +73,7 @@ public class NotaSaidaController {
     }
 
     @PatchMapping("/{id}/cancelar")
-    public ResponseEntity<?> cancelar(@PathVariable Long id) {
+    public ResponseEntity<?> cancelar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(notaSaidaService.cancelar(id));
         } catch (RuntimeException e) {
@@ -82,7 +82,7 @@ public class NotaSaidaController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
+    public ResponseEntity<?> deletar(@PathVariable Integer id) {
         try {
             notaSaidaService.deletar(id);
             return ResponseEntity.noContent().build();

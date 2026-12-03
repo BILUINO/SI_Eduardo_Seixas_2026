@@ -30,7 +30,7 @@ public class CondicaoPagamentoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CondicaoPagamento> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<CondicaoPagamento> buscarPorId(@PathVariable Integer id) {
         return condicaoPagamentoService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -51,7 +51,7 @@ public class CondicaoPagamentoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody CondicaoPagamento condicao) {
+    public ResponseEntity<?> atualizar(@PathVariable Integer id, @RequestBody CondicaoPagamento condicao) {
         try {
             return ResponseEntity.ok(condicaoPagamentoService.atualizar(id, condicao));
         } catch (RuntimeException e) {
@@ -60,7 +60,7 @@ public class CondicaoPagamentoController {
     }
 
     @PatchMapping("/{id}/inativar")
-    public ResponseEntity<?> inativar(@PathVariable Long id) {
+    public ResponseEntity<?> inativar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(condicaoPagamentoService.inativar(id));
         } catch (RuntimeException e) {
@@ -69,7 +69,7 @@ public class CondicaoPagamentoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
+    public ResponseEntity<?> deletar(@PathVariable Integer id) {
         try {
             condicaoPagamentoService.deletar(id);
             return ResponseEntity.noContent().build();

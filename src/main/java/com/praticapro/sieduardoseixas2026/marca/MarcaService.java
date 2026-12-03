@@ -20,7 +20,7 @@ public class MarcaService {
         return marcaRepository.findByAtivoTrue();
     }
 
-    public Optional<Marca> buscarPorId(Long id) {
+    public Optional<Marca> buscarPorId(Integer id) {
         return marcaRepository.findById(id);
     }
 
@@ -28,15 +28,15 @@ public class MarcaService {
         return marcaRepository.save(marca);
     }
 
-    public Marca atualizar(Long id, Marca marcaAtualizada) {
+    public Marca atualizar(Integer id, Marca marcaAtualizada) {
         return marcaRepository.findById(id).map(marca -> {
-            marca.setNome(marcaAtualizada.getNome());
+            marca.setMarca(marcaAtualizada.getMarca());
             marca.setAtivo(marcaAtualizada.getAtivo());
             return marcaRepository.save(marca);
         }).orElseThrow(() -> new RuntimeException("Marca não encontrada com id: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         marcaRepository.deleteById(id);
     }
 }

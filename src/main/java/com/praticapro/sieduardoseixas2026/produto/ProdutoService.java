@@ -4,10 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class ProdutoService {
@@ -23,16 +21,20 @@ public class ProdutoService {
         return produtoRepository.findByAtivoTrue();
     }
 
-    public Optional<Produto> buscarPorId(Long id) {
-        return produtoRepository.findById(id);
-    }
-
-    public Optional<Produto> buscarPorCodigoBarras(String codigoBarras) {
-        return produtoRepository.findByCodigoBarras(codigoBarras);
+    public Optional<Produto> buscarPorCodigo(String codigo) {
+        return produtoRepository.findById(codigo);
     }
 
     public List<Produto> buscarPorNome(String nome) {
         return produtoRepository.findByNomeContainingIgnoreCase(nome);
+    }
+
+    public List<Produto> buscarPorCategoria(Integer categoriaId) {
+        return produtoRepository.findByCategoriaId(categoriaId);
+    }
+
+    public List<Produto> buscarPorMarca(Integer marcaId) {
+        return produtoRepository.findByMarcaId(marcaId);
     }
 
     public List<Produto> listarAbaixoDoMinimo() {
@@ -40,49 +42,63 @@ public class ProdutoService {
                 .filter(p -> p.getQuantidade() != null
                         && p.getQuantidadeMinima() != null
                         && p.getQuantidade().compareTo(p.getQuantidadeMinima()) < 0)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     public Produto salvar(Produto produto) {
-        calcularPercentualLucro(produto);
+        validar(produto);
+        if (produtoRepository.existsById(produto.getCodigo())) {
+            throw new RuntimeException("Já existe um produto com este código: " + produto.getCodigo());
+        }
         return produtoRepository.save(produto);
     }
 
-    public Produto atualizar(Long id, Produto produtoAtualizado) {
-        return produtoRepository.findById(id).map(produto -> {
-            produto.setNome(produtoAtualizado.getNome());
-            produto.setCodigoBarras(produtoAtualizado.getCodigoBarras());
-            produto.setReferencia(produtoAtualizado.getReferencia());
-            produto.setMarca(produtoAtualizado.getMarca());
-            produto.setUnidadeMedida(produtoAtualizado.getUnidadeMedida());
-            produto.setCategoria(produtoAtualizado.getCategoria());
-            produto.setValorCompra(produtoAtualizado.getValorCompra());
-            produto.setValorVenda(produtoAtualizado.getValorVenda());
-            produto.setQuantidade(produtoAtualizado.getQuantidade());
-            produto.setQuantidadeMinima(produtoAtualizado.getQuantidadeMinima());
-            produto.setDescricao(produtoAtualizado.getDescricao());
-            produto.setObservacoes(produtoAtualizado.getObservacoes());
-            produto.setAtivo(produtoAtualizado.getAtivo());
-            calcularPercentualLucro(produto);
-            return produtoRepository.save(produto);
-        }).orElseThrow(() -> new RuntimeException("Produto não encontrado com id: " + id));
+    public Produto atualizar(String codigo, Produto atualizado) {
+        return produtoRepository.findById(codigo).map(p -> {
+            validar(atualizado);
+            p.setNome(atualizado.getNome());
+            p.setDescricao(atualizado.getDescricao());
+            p.setPreco(atualizado.getPreco());
+            p.setCusto(atualizado.getCusto());
+            p.setQuantidadeMinima(atualizado.getQuantidadeMinima());
+            p.setMarca(atualizado.getMarca());
+            p.setUnidadeMedida(atualizado.getUnidadeMedida());
+            p.setCategoria(atualizado.getCategoria());
+            p.setObservacao(atualizado.getObservacao());
+            p.setAtivo(atualizado.getAtivo());
+            p.setUsuarioAlteracao(atualizado.getUsuarioAlteracao());
+            p.setPercentualDesconto(atualizado.getPercentualDesconto());
+            p.setImagemUrl(atualizado.getImagemUrl());
+            return produtoRepository.save(p);
+        }).orElseThrow(() -> new RuntimeException("Produto não encontrado: " + codigo));
     }
 
-    public void deletar(Long id) {
-        produtoRepository.deleteById(id);
+    public void deletar(String codigo) {
+        if (!produtoRepository.existsById(codigo)) {
+            throw new RuntimeException("Produto não encontrado: " + codigo);
+        }
+        produtoRepository.deleteById(codigo);
     }
 
-    private void calcularPercentualLucro(Produto produto) {
-        BigDecimal compra = produto.getValorCompra();
-        BigDecimal venda = produto.getValorVenda();
-        if (compra != null && venda != null && compra.compareTo(BigDecimal.ZERO) > 0) {
-            BigDecimal lucro = venda.subtract(compra)
-                    .divide(compra, 4, RoundingMode.HALF_UP)
-                    .multiply(BigDecimal.valueOf(100))
-                    .setScale(2, RoundingMode.HALF_UP);
-            produto.setPercentualLucro(lucro);
-        } else if (produto.getPercentualLucro() == null) {
-            produto.setPercentualLucro(BigDecimal.ZERO);
+    public Produto inativar(String codigo) {
+        return produtoRepository.findById(codigo).map(p -> {
+            p.setAtivo(false);
+            return produtoRepository.save(p);
+        }).orElseThrow(() -> new RuntimeException("Produto não encontrado: " + codigo));
+    }
+
+    private void validar(Produto p) {
+        if (p.getCodigo() == null || p.getCodigo().trim().isEmpty()) {
+            throw new RuntimeException("Código é obrigatório");
+        }
+        if (p.getCodigo().length() > 10) {
+            throw new RuntimeException("Código deve ter no máximo 10 caracteres");
+        }
+        if (p.getNome() == null || p.getNome().trim().isEmpty()) {
+            throw new RuntimeException("Nome do produto é obrigatório");
+        }
+        if (p.getPreco() == null || p.getPreco().compareTo(BigDecimal.ZERO) < 0) {
+            throw new RuntimeException("Preço inválido");
         }
     }
 }

@@ -25,7 +25,7 @@ public class FuncionarioService {
         return funcionarioRepository.findByDataDemissaoIsNull();
     }
 
-    public Optional<Funcionario> buscarPorId(Long id) {
+    public Optional<Funcionario> buscarPorId(Integer id) {
         return funcionarioRepository.findById(id);
     }
 
@@ -42,7 +42,7 @@ public class FuncionarioService {
         return funcionarioRepository.findByFuncionarioContainingIgnoreCase(nome);
     }
 
-    public List<Funcionario> buscarPorFuncao(Long funcaoId) {
+    public List<Funcionario> buscarPorFuncao(Integer funcaoId) {
         return funcionarioRepository.findByFuncaoFuncionarioId(funcaoId);
     }
 
@@ -59,7 +59,7 @@ public class FuncionarioService {
         return funcionarioRepository.save(f);
     }
 
-    public Funcionario atualizar(Long id, Funcionario atualizado) {
+    public Funcionario atualizar(Integer id, Funcionario atualizado) {
         return funcionarioRepository.findById(id).map(f -> {
             validar(atualizado);
 
@@ -100,26 +100,29 @@ public class FuncionarioService {
             f.setObservacao(atualizado.getObservacao());
             f.setAtivo(atualizado.getAtivo());
             f.setUsuarioAlteracao(atualizado.getUsuarioAlteracao());
+            f.setComissao(atualizado.getComissao());
+            f.setContato(atualizado.getContato());
+            f.setNacionalidade(atualizado.getNacionalidade());
 
             return funcionarioRepository.save(f);
         }).orElseThrow(() -> new RuntimeException("Funcionário não encontrado: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         if (!funcionarioRepository.existsById(id)) {
             throw new RuntimeException("Funcionário não encontrado: " + id);
         }
         funcionarioRepository.deleteById(id);
     }
 
-    public Funcionario inativar(Long id) {
+    public Funcionario inativar(Integer id) {
         return funcionarioRepository.findById(id).map(f -> {
             f.setAtivo(false);
             return funcionarioRepository.save(f);
         }).orElseThrow(() -> new RuntimeException("Funcionário não encontrado: " + id));
     }
 
-    public Funcionario demitir(Long id, LocalDate dataDemissao) {
+    public Funcionario demitir(Integer id, LocalDate dataDemissao) {
         return funcionarioRepository.findById(id).map(f -> {
             if (f.getDataDemissao() != null) {
                 throw new RuntimeException("Funcionário já está demitido");
@@ -156,6 +159,18 @@ public class FuncionarioService {
         }
         if (f.getDataNascimento() != null && f.getDataNascimento().isAfter(LocalDate.now())) {
             throw new RuntimeException("Data de nascimento não pode ser futura");
+        }
+        if (f.getFuncionario() == null || f.getFuncionario().trim().isEmpty()) {
+            throw new RuntimeException("Nome do funcionário é obrigatório");
+        }
+        if (f.getCpf() == null || f.getCpf().trim().isEmpty()) {
+            throw new RuntimeException("CPF é obrigatório");
+        }
+        if (f.getTelefone() == null || f.getTelefone().trim().isEmpty()) {
+            throw new RuntimeException("Telefone é obrigatório");
+        }
+        if (f.getDataAdmissao() == null) {
+            throw new RuntimeException("Data de admissão é obrigatória");
         }
     }
 }

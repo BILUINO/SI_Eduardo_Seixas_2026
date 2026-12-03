@@ -15,7 +15,7 @@ public class CondicaoPagamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(name = "condicao_pagamento", nullable = false, length = 100)
     private String condicaoPagamento;

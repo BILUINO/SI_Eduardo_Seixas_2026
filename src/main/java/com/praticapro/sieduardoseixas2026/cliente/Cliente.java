@@ -19,13 +19,10 @@ public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
-    @Column(nullable = false, length = 100)
-    private String nome;
-
-    @Column(length = 60)
-    private String apelido;
+    @Column(name = "cliente", nullable = false, length = 70)
+    private String cliente;
 
     private Integer tipo;
 
@@ -35,14 +32,8 @@ public class Cliente {
     @Column(name = "rg_inscricao_estadual", length = 14)
     private String rgInscricaoEstadual;
 
-    @Column(length = 1)
-    private String sexo;
-
     @Column(name = "data_nascimento")
     private LocalDate dataNascimento;
-
-    @Column(name = "estado_civil", length = 255)
-    private String estadoCivil;
 
     @Column(length = 100)
     private String email;
@@ -70,10 +61,6 @@ public class Cliente {
     private Cidade cidade;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "nacionalidade_id")
-    private Pais nacionalidade;
-
-    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "condicao_pagamento_id")
     private CondicaoPagamento condicaoPagamento;
 
@@ -91,6 +78,9 @@ public class Cliente {
 
     @Column(name = "data_alteracao")
     private LocalDateTime dataAlteracao;
+
+    @Column(name = "contato", length = 60)
+    private String contato;
 
     @PrePersist
     public void prePersist() {

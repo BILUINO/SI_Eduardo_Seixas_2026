@@ -20,7 +20,7 @@ public class FornecedorService {
         return fornecedorRepository.findByAtivoTrue();
     }
 
-    public Optional<Fornecedor> buscarPorId(Long id) {
+    public Optional<Fornecedor> buscarPorId(Integer id) {
         return fornecedorRepository.findById(id);
     }
 
@@ -49,7 +49,7 @@ public class FornecedorService {
         return fornecedorRepository.save(fornecedor);
     }
 
-    public Fornecedor atualizar(Long id, Fornecedor fornecedorAtualizado) {
+    public Fornecedor atualizar(Integer id, Fornecedor fornecedorAtualizado) {
         return fornecedorRepository.findById(id).map(f -> {
             validar(fornecedorAtualizado);
             f.setFornecedor(fornecedorAtualizado.getFornecedor());
@@ -69,6 +69,10 @@ public class FornecedorService {
             f.setObservacao(fornecedorAtualizado.getObservacao());
             f.setAtivo(fornecedorAtualizado.getAtivo());
             f.setUsuarioAlteracao(fornecedorAtualizado.getUsuarioAlteracao());
+            f.setNomeFantasia(fornecedorAtualizado.getNomeFantasia());
+            f.setEmail(fornecedorAtualizado.getEmail());
+            f.setTelefone(fornecedorAtualizado.getTelefone());
+            f.setContato(fornecedorAtualizado.getContato());
 
             f.getEmails().clear();
             if (fornecedorAtualizado.getEmails() != null) {
@@ -90,14 +94,14 @@ public class FornecedorService {
         }).orElseThrow(() -> new RuntimeException("Fornecedor não encontrado: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
         if (!fornecedorRepository.existsById(id)) {
             throw new RuntimeException("Fornecedor não encontrado: " + id);
         }
         fornecedorRepository.deleteById(id);
     }
 
-    public Fornecedor inativar(Long id) {
+    public Fornecedor inativar(Integer id) {
         return fornecedorRepository.findById(id).map(f -> {
             f.setAtivo(false);
             return fornecedorRepository.save(f);
@@ -119,6 +123,12 @@ public class FornecedorService {
             if (f.getTipo() == 2 && limpo.length() != 14) {
                 throw new RuntimeException("CNPJ deve ter 14 dígitos");
             }
+        }
+        if (f.getEmail() == null || f.getEmail().trim().isEmpty()) {
+            throw new RuntimeException("E-mail é obrigatório");
+        }
+        if (f.getTelefone() == null || f.getTelefone().trim().isEmpty()) {
+            throw new RuntimeException("Telefone é obrigatório");
         }
     }
 

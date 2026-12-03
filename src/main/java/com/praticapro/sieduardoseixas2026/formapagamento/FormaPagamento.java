@@ -12,7 +12,7 @@ public class FormaPagamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(nullable = false, length = 100)
     private String nome;
@@ -32,8 +32,10 @@ public class FormaPagamento {
     @PrePersist
     public void prePersist() {
         this.dataCadastro = LocalDateTime.now();
-        this.ultimaModificacao = LocalDateTime.now();
+        if (this.ativo == null) this.ativo = true;
     }
+
+
 
     @PreUpdate
     public void preUpdate() {

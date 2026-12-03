@@ -26,7 +26,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Usuario> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Usuario> buscarPorId(@PathVariable Integer id) {
         return usuarioService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -44,7 +44,7 @@ public class UsuarioController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody Usuario usuario) {
+    public ResponseEntity<?> atualizar(@PathVariable Integer id, @RequestBody Usuario usuario) {
         try {
             Usuario salvo = usuarioService.atualizar(id, usuario);
             salvo.setSenha(null);
@@ -55,7 +55,7 @@ public class UsuarioController {
     }
 
     @PatchMapping("/{id}/senha")
-    public ResponseEntity<?> alterarSenha(@PathVariable Long id, @RequestBody Map<String, String> body) {
+    public ResponseEntity<?> alterarSenha(@PathVariable Integer id, @RequestBody Map<String, String> body) {
         try {
             usuarioService.alterarSenha(id, body.get("senha"));
             return ResponseEntity.ok(Map.of("mensagem", "Senha alterada com sucesso"));
@@ -65,7 +65,7 @@ public class UsuarioController {
     }
 
     @PatchMapping("/{id}/inativar")
-    public ResponseEntity<?> inativar(@PathVariable Long id) {
+    public ResponseEntity<?> inativar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(usuarioService.inativar(id));
         } catch (RuntimeException e) {
@@ -74,7 +74,7 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
+    public ResponseEntity<?> deletar(@PathVariable Integer id) {
         try {
             usuarioService.deletar(id);
             return ResponseEntity.noContent().build();

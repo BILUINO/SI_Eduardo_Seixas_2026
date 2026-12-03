@@ -9,7 +9,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/categoria")
 @CrossOrigin(origins = "*")
-public class CategoriaController {
+public class  CategoriaController {
 
     @Autowired
     private CategoriaService categoriaService;
@@ -25,7 +25,7 @@ public class CategoriaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Categoria> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Categoria> buscarPorId(@PathVariable Integer id) {
         return categoriaService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -37,7 +37,7 @@ public class CategoriaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Categoria> atualizar(@PathVariable Long id, @RequestBody Categoria categoria) {
+    public ResponseEntity<Categoria> atualizar(@PathVariable Integer id, @RequestBody Categoria categoria) {
         try {
             return ResponseEntity.ok(categoriaService.atualizar(id, categoria));
         } catch (RuntimeException e) {
@@ -46,7 +46,7 @@ public class CategoriaController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         categoriaService.deletar(id);
         return ResponseEntity.noContent().build();
     }

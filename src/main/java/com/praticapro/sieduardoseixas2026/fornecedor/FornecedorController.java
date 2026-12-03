@@ -25,7 +25,7 @@ public class FornecedorController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Fornecedor> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Fornecedor> buscarPorId(@PathVariable Integer id) {
         return fornecedorService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -58,7 +58,7 @@ public class FornecedorController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody Fornecedor fornecedor) {
+    public ResponseEntity<?> atualizar(@PathVariable Integer id, @RequestBody Fornecedor fornecedor) {
         try {
             return ResponseEntity.ok(fornecedorService.atualizar(id, fornecedor));
         } catch (RuntimeException e) {
@@ -67,7 +67,7 @@ public class FornecedorController {
     }
 
     @PatchMapping("/{id}/inativar")
-    public ResponseEntity<?> inativar(@PathVariable Long id) {
+    public ResponseEntity<?> inativar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(fornecedorService.inativar(id));
         } catch (RuntimeException e) {
@@ -76,7 +76,7 @@ public class FornecedorController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
+    public ResponseEntity<?> deletar(@PathVariable Integer id) {
         try {
             fornecedorService.deletar(id);
             return ResponseEntity.noContent().build();

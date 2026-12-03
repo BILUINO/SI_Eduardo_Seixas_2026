@@ -12,12 +12,12 @@ public class UnidadeMedida {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
-    @Column(nullable = false, length = 255)
+    @Column(name = "nome", nullable = false, length = 60)
     private String nome;
 
-    @Column(length = 10)
+    @Column(name = "sigla", nullable = false, length = 10)
     private String sigla;
 
     @Column(nullable = false)

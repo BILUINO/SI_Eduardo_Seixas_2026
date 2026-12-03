@@ -39,12 +39,12 @@ public class ContaReceberController {
     }
 
     @GetMapping("/cliente/{clienteId}")
-    public ResponseEntity<List<ContaReceber>> listarPorCliente(@PathVariable Long clienteId) {
+    public ResponseEntity<List<ContaReceber>> listarPorCliente(@PathVariable Integer clienteId) {
         return ResponseEntity.ok(contaReceberService.listarPorCliente(clienteId));
     }
 
     @GetMapping("/nota-saida/{notaSaidaId}")
-    public ResponseEntity<List<ContaReceber>> listarPorNotaSaida(@PathVariable Long notaSaidaId) {
+    public ResponseEntity<List<ContaReceber>> listarPorNotaSaida(@PathVariable Integer notaSaidaId) {
         return ResponseEntity.ok(contaReceberService.listarPorNotaSaida(notaSaidaId));
     }
 
@@ -56,7 +56,7 @@ public class ContaReceberController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ContaReceber> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<ContaReceber> buscarPorId(@PathVariable Integer id) {
         return contaReceberService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -72,7 +72,7 @@ public class ContaReceberController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody ContaReceber conta) {
+    public ResponseEntity<?> atualizar(@PathVariable Integer id, @RequestBody ContaReceber conta) {
         try {
             return ResponseEntity.ok(contaReceberService.atualizar(id, conta));
         } catch (RuntimeException e) {
@@ -81,7 +81,7 @@ public class ContaReceberController {
     }
 
     @PatchMapping("/{id}/receber")
-    public ResponseEntity<?> receber(@PathVariable Long id, @RequestBody(required = false) Map<String, Object> body) {
+    public ResponseEntity<?> receber(@PathVariable Integer id, @RequestBody(required = false) Map<String, Object> body) {
         try {
             BigDecimal valorRecebido = null;
             LocalDate dataRecebimento = null;
@@ -103,7 +103,7 @@ public class ContaReceberController {
     }
 
     @PatchMapping("/{id}/estornar")
-    public ResponseEntity<?> estornar(@PathVariable Long id) {
+    public ResponseEntity<?> estornar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(contaReceberService.estornar(id));
         } catch (RuntimeException e) {
@@ -112,7 +112,7 @@ public class ContaReceberController {
     }
 
     @PatchMapping("/{id}/cancelar")
-    public ResponseEntity<?> cancelar(@PathVariable Long id) {
+    public ResponseEntity<?> cancelar(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(contaReceberService.cancelar(id));
         } catch (RuntimeException e) {
@@ -121,7 +121,7 @@ public class ContaReceberController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
+    public ResponseEntity<?> deletar(@PathVariable Integer id) {
         try {
             contaReceberService.deletar(id);
             return ResponseEntity.noContent().build();

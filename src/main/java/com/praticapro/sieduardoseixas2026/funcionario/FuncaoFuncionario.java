@@ -13,13 +13,10 @@ public class FuncaoFuncionario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(name = "funcao_funcionario", nullable = false, length = 255)
     private String nome;
-
-    @Column(length = 255)
-    private String descricao;
 
     @Column(name = "salario_base", precision = 10, scale = 2)
     private BigDecimal salarioBase = BigDecimal.ZERO;

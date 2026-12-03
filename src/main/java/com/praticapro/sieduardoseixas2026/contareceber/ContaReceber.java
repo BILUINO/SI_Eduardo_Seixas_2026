@@ -16,7 +16,7 @@ public class ContaReceber {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(name = "numero_documento", length = 50)
     private String numeroDocumento;

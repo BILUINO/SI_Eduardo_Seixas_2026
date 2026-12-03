@@ -4,12 +4,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Repository
-public interface TransportadoraRepository extends JpaRepository<Transportadora, Long> {
-
-    Optional<Transportadora> findByCpfCnpj(String cpfCnpj);
+public interface TransportadoraRepository extends JpaRepository<Transportadora, String> {
 
     List<Transportadora> findByTransportadoraContainingIgnoreCase(String nome);
 
@@ -18,6 +15,4 @@ public interface TransportadoraRepository extends JpaRepository<Transportadora, 
     List<Transportadora> findByAtivoTrue();
 
     List<Transportadora> findByTipo(Integer tipo);
-
-    boolean existsByCpfCnpj(String cpfCnpj);
 }

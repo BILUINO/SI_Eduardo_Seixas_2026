@@ -4,7 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface FuncaoFuncionarioRepository extends JpaRepository<FuncaoFuncionario, Long> {
+public interface FuncaoFuncionarioRepository extends JpaRepository<FuncaoFuncionario, Integer> {
 
     List<FuncaoFuncionario> findByAtivoTrue();
 

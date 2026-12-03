@@ -20,24 +20,35 @@ public class FormaPagamentoService {
         return formaPagamentoRepository.findByAtivoTrue();
     }
 
-    public Optional<FormaPagamento> buscarPorId(Long id) {
+    public Optional<FormaPagamento> buscarPorId(Integer id) {
         return formaPagamentoRepository.findById(id);
     }
 
     public FormaPagamento salvar(FormaPagamento formaPagamento) {
+        validar(formaPagamento);
         return formaPagamentoRepository.save(formaPagamento);
     }
 
-    public FormaPagamento atualizar(Long id, FormaPagamento formaPagamentoAtualizada) {
-        return formaPagamentoRepository.findById(id).map(forma -> {
-            forma.setNome(formaPagamentoAtualizada.getNome());
-            forma.setDescricao(formaPagamentoAtualizada.getDescricao());
-            forma.setAtivo(formaPagamentoAtualizada.getAtivo());
-            return formaPagamentoRepository.save(forma);
+    public FormaPagamento atualizar(Integer id, FormaPagamento atualizada) {
+        validar(atualizada);
+        return formaPagamentoRepository.findById(id).map(fp -> {
+            fp.setNome(atualizada.getNome());
+            fp.setDescricao(atualizada.getDescricao());
+            fp.setAtivo(atualizada.getAtivo());
+            return formaPagamentoRepository.save(fp);
         }).orElseThrow(() -> new RuntimeException("Forma de pagamento não encontrada com id: " + id));
     }
 
-    public void deletar(Long id) {
+    public void deletar(Integer id) {
+        if (!formaPagamentoRepository.existsById(id)) {
+            throw new RuntimeException("Forma de pagamento não encontrada com id: " + id);
+        }
         formaPagamentoRepository.deleteById(id);
+    }
+
+    private void validar(FormaPagamento fp) {
+        if (fp.getNome() == null || fp.getNome().trim().isEmpty()) {
+            throw new RuntimeException("Nome é obrigatório");
+        }
     }
 }
